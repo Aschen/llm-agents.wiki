@@ -34,7 +34,7 @@ Instructions are presented in the form of classes that must be defined in advanc
 - [AgentOneShot](): agent for simple tasks that only require extracting formated content
 - [Instruction](): class used to describe an expected formated result from the LLM
 
-Example Agent to extract and describe images from an HTML page [ExtractImagesAgent]()
+Example Agent to extract and describe images from an HTML page 👉 [ExtractImagesAgent](/Example-of-an-AgentOneShot)
 
 ## AgentLooper
 
