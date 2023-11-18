@@ -14,18 +14,29 @@ Moreover, all the engineering of LLM Agents is focused in the prompt, so it must
 
 This library focuses on the use of LLM Agents to solve tasks. Each Agent is therefore instantiated with a list of Actions or Instructions that it can use to complete its task.
 
-Actions and Instructions are designed to extract structured data from LLM responses.
+From my experience, most of the time you simply need a way to extract structured informations from the LLM answer. This library provide the [AgentOneShot]() and the [Instruction]() classes to achieve this easily.
 
-    - Actions: serialization in the prompt, parsing in the response, and execution
-    - Local cache of prompts and responses for debugging and time saving
-    - AgentLooper for complex and iterative tasks
-    - AgentOneShot for simple tasks
-    - Facilitators for building prompts: instructions block, pre-built prompt engineering block, content delimiter
-    - Strong typing
+For more complexe usecases, the [AgentLooper]() and the [Action]() classes offer a flexible way to create iterative Agents capable of solving complexe tasks.
 
-# Example with a simple task
+- Actions: serialization in the prompt, parsing in the response, and execution
+- Local cache of prompts and responses for debugging and time saving
+- AgentLooper for complex and iterative tasks
+- AgentOneShot for extracting structured informations from LLM
+- Facilitators for building prompts: instructions block, pre-built prompt engineering block, content delimiter
+- Strong typing
 
-This agent is capable of extracting and describing images from the HTML of a web page. It relies on the text around the image tags to describe them.
+## AgentOneShot: extract structured informations
+
+This Agent is capable of retrieving structured information from an LLM's response.
+
+Instructions are presented in the form of classes that must be defined in advance.
+
+- [AgentOneShot](): agent for simple tasks that only require extracting formated content
+- [Instruction](): class used to describe an expected formated result from the LLM
+
+### Example Agent to extract and describe images from an HTML page
+
+<details><summary>This agent is capable of extracting and describing images from the HTML of a web page. It relies on the text around the image tags to describe them.<summary/>
 
 ```ts
 import { AgentOneShot, PromptTemplate, Instruction, FileCache } from 'llm-agents';
@@ -106,4 +117,15 @@ You are extracting images from this page: {pageUrl}
   }
 }
 ```
+
+</details>
+
+## AgentLooper
+
+This Agent is capable of using a set of actions at its disposal to perform a task. Actions are classes that implement the execute method to perform an action in the real world, such as reading or writing a file.
+
+The result of the actions is injected into the prompt to allow the Agent to know the progress of its task.
+
+- [AgentLooper](): agent for tasks requiring to iterate on reasoning and action execution
+- [Action](): class used to 
 
