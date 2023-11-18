@@ -1,5 +1,5 @@
 ```ts
-import { AgentOneShot, PromptTemplate, Instruction, FileCache } from '../index';
+import { AgentOneShot, PromptTemplate, Instruction, FileCache } from 'llm-agents';
 
 /**
  * Instruction class are serialized into a XML-like format into the prompt.*
