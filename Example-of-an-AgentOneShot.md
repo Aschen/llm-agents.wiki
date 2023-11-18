@@ -1,3 +1,4 @@
+```ts
 import { AgentOneShot, PromptTemplate, Instruction, FileCache } from '../index';
 
 /**
@@ -91,3 +92,4 @@ const images = ExtractImageInstruction.select(results);
 for (const image of images) {
   console.log(`${image.parameters.url} : ${image.parameters.description}`);
 }
+```
